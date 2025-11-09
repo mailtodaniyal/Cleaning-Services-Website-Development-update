@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oli Cleaning Services - Professional Commercial & Residential Cleaning</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #7CB342;
+            --primary-purple: #7E57C2;
+            --accent-yellow: #FFD54F;
+            --dark-blue: #1E3A5F;
+            --light-bg: #F5F9F3;
+            --white: #FFFFFF;
+            --text-dark: #2C3E50;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background: var(--white);
+        }
+
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(135deg, #F5F9F3 0%, #E8F5E9 100%);
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background: radial-gradient(circle at 30% 30%, rgba(124, 179, 66, 0.15), rgba(124, 179, 66, 0.05));
+            border-radius: 50%;
+            animation: rise 15s infinite ease-in;
+        }
+
+        .bubble:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            left: 10%;
+            animation-duration: 12s;
+            animation-delay: 0s;
+        }
+
+        .bubble:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            left: 25%;
+            animation-duration: 16s;
+            animation-delay: 2s;
+        }
+
+        .bubble:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            left: 45%;
+            animation-duration: 14s;
+            animation-delay: 4s;
+        }
+
+        .bubble:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            left: 65%;
+            animation-duration: 18s;
+            animation-delay: 1s;
+        }
+
+        .bubble:nth-child(5) {
+            width: 90px;
+            height: 90px;
+            left: 85%;
+            animation-duration: 13s;
+            animation-delay: 3s;
+        }
+
+        .bubble:nth-child(6) {
+            width: 70px;
+            height: 70px;
+            left: 35%;
+            animation-duration: 17s;
+            animation-delay: 5s;
+        }
+
+        .bubble:nth-child(7) {
+            width: 110px;
+            height: 110px;
+            left: 75%;
+            animation-duration: 15s;
+            animation-delay: 2.5s;
+        }
+
+        .dots-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.3;
+        }
+
+        .dot {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary-purple);
+            border-radius: 50%;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        .dot:nth-child(odd) {
+            background: var(--primary-green);
+        }
+
+        @keyframes rise {
+            0% {
+                bottom: -100px;
+                transform: translateX(0) scale(1);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.6;
+            }
+
+            90% {
+                opacity: 0.6;
+            }
+
+            100% {
+                bottom: 110vh;
+                transform: translateX(100px) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            25% {
+                transform: translate(10px, -10px);
+            }
+
+            50% {
+                transform: translate(-5px, 15px);
+            }
+
+            75% {
+                transform: translate(15px, 5px);
+            }
+        }
+
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-oli {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            font-style: italic;
+        }
+
+        .logo-cleaning {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            font-style: italic;
+        }
+
+        .logo-services {
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: var(--text-dark);
+            margin-top: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-green), var(--primary-purple));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-purple);
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-purple));
+            color: var(--white);
+            padding: 12px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(126, 87, 194, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-green));
+            transition: left 0.3s ease;
+        }
+
+        .cta-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(126, 87, 194, 0.4);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 150px 50px 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            font-weight: 800;
+        }
+
+        .hero-text h1 .gradient-text {
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-purple));
+            color: var(--white);
+            padding: 18px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(126, 87, 194, 0.3);
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(126, 87, 194, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary-purple);
+            padding: 18px 45px;
+            border: 3px solid var(--primary-purple);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-purple);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: float-hero 6s ease-in-out infinite;
+        }
+
+        @keyframes float-hero {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.1));
+            border-radius: 20px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 50px;
+            margin-top: 60px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .about {
+            padding: 120px 50px;
+            background: var(--white);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-purple));
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .about-badge .number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            display: block;
+            line-height: 1;
+        }
+
+        .about-badge .text {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .about-content h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+
+        .about-content h2 .gradient-text {
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-content p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .about-features li {
+            padding: 15px 0;
+            color: #555;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+        }
+
+        .about-features li i {
+            color: var(--primary-green);
+            font-size: 1.3rem;
+            width: 25px;
+        }
+
+        .services {
+            padding: 120px 50px;
+            background: linear-gradient(135deg, rgba(124, 179, 66, 0.05), rgba(126, 87, 194, 0.05));
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .section-title h2 .gradient-text {
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-green), var(--primary-purple));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-purple));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            transition: all 0.4s ease;
+            color: white;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .service-card p {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .service-features li {
+            padding: 10px 0;
+            color: #555;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-features li i {
+            color: var(--primary-green);
+            font-weight: 800;
+            font-size: 1.3rem;
+        }
+
+        .why-choose {
+            padding: 120px 50px;
+            background: var(--white);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 40px;
+            background: var(--white);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-purple);
+        }
+
+        .feature-box h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .feature-box p {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .process {
+            padding: 120px 50px;
+            background: linear-gradient(135deg, rgba(124, 179, 66, 0.05), rgba(126, 87, 194, 0.05));
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-purple));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0 auto 30px;
+            box-shadow: 0 10px 30px rgba(126, 87, 194, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .process-step:hover .step-number {
+            transform: scale(1.1);
+        }
+
+        .process-step h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .process-step p {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .testimonials {
+            padding: 120px 50px;
+            background: var(--white);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 6rem;
+            color: var(--primary-green);
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .author-info h5 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            font-size: 0.95rem;
+            color: #888;
+        }
+
+        .stars {
+            color: var(--accent-yellow);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .contact {
+            padding: 120px 50px;
+            background: linear-gradient(135deg, rgba(124, 179, 66, 0.05), rgba(126, 87, 194, 0.05));
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin-top: 60px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 30px;
+            background: var(--white);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-purple));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+            color: white;
+        }
+
+        .info-text h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .info-text p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid #E0E0E0;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-purple);
+            box-shadow: 0 0 0 3px rgba(126, 87, 194, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-green), var(--primary-purple));
+            color: var(--white);
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(126, 87, 194, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(126, 87, 194, 0.4);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #1E3A5F, #2C3E50);
+            color: var(--white);
+            padding: 80px 50px 30px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 50px;
+        }
+
+        .footer-about h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-about p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 25px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-green);
+            transform: translateY(-5px);
+        }
+
+        .footer-section h4 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary-green);
+            padding-left: 10px;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 30px;
+            height: 3px;
+            background: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px 30px;
+            }
+
+            .hero {
+                padding: 130px 30px 80px;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .about,
+            .services,
+            .why-choose,
+            .process,
+            .testimonials,
+            .contact {
+                padding: 80px 30px;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="animated-bg">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="dots-pattern" id="dotsPattern"></div>
+    </div>
+
+    <header id="header">
+        <nav>
+            <div class="logo-container">
+                <div class="logo-text">
+                    <div>
+                        <img style="height: 80px;" src="logo.jpg" alt="">
+                        <!-- <span class="logo-oli">Oli</span>
+                        <span class="logo-cleaning">Cleaning</span> -->
+                    </div>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#why-choose">Why Choose Us</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="cta-button"><span>Get a Quote</span></a>
+            <div class="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>
+                    <span class="gradient-text">Professional Cleaning</span><br>
+                    Services You Can Trust
+                </h1>
+                <p>
+                    Experience pristine cleanliness with our expert commercial and residential cleaning services.
+                    We deliver exceptional results that exceed expectations every time.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn-primary">Book Now</a>
+                    <a href="#services" class="btn-secondary">Our Services</a>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Happy Clients</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Professional Cleaning Service">
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-image">
+                <img src="IMG_2995.jpg" alt="About Oli Cleaning">
+                <div class="about-badge">
+                    <span class="number">10+</span>
+                    <span class="text">Years Experience</span>
+                </div>
+            </div>
+            <div class="about-content">
+                <h2>About <span class="gradient-text">Oli Cleaning</span></h2>
+                <p>
+                    Founded with a commitment to excellence, Oli Cleaning Services has been providing top-tier cleaning solutions for over a decade. Our mission is to transform spaces into pristine, healthy environments where people can thrive.
+                </p>
+                <p>
+                    We understand that every space is unique, which is why we offer customized cleaning plans tailored to your specific needs. Our team of trained professionals uses state-of-the-art equipment and eco-friendly products to deliver outstanding results every time.
+                </p>
+                <ul class="about-features">
+                    <li><i class="fas fa-check-circle"></i> Family-owned and operated since 2013</li>
+                    <li><i class="fas fa-check-circle"></i> Fully licensed, bonded, and insured</li>
+                    <li><i class="fas fa-check-circle"></i> Background-checked cleaning professionals</li>
+                    <li><i class="fas fa-check-circle"></i> Environmentally conscious cleaning practices</li>
+                    <li><i class="fas fa-check-circle"></i> 100% satisfaction guarantee</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-title">
+            <h2>Our <span class="gradient-text">Premium Services</span></h2>
+            <p>Comprehensive cleaning solutions tailored to meet your specific needs with excellence and professionalism
+            </p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-building"></i></div>
+                <h3>Office Cleaning</h3>
+                <p>Keep your workplace spotless and productive with our professional office cleaning services. We
+                    understand the importance of a clean work environment.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Daily or weekly scheduling</li>
+                    <li><i class="fas fa-check"></i> Workstation sanitization</li>
+                    <li><i class="fas fa-check"></i> Floor care & maintenance</li>
+                    <li><i class="fas fa-check"></i> Restroom deep cleaning</li>
+                    <li><i class="fas fa-check"></i> Kitchen & break room service</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-hospital-alt"></i></div>
+                <h3>Medical Facility Cleaning</h3>
+                <p>Specialized cleaning for small medical facilities with strict adherence to health and safety
+                    protocols. Your patients' safety is our priority.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Hospital-grade disinfection</li>
+                    <li><i class="fas fa-check"></i> Biohazard waste handling</li>
+                    <li><i class="fas fa-check"></i> Examination room sterilization</li>
+                    <li><i class="fas fa-check"></i> OSHA compliant cleaning</li>
+                    <li><i class="fas fa-check"></i> After-hours availability</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-home"></i></div>
+                <h3>Standard Home Cleaning</h3>
+                <p>Transform your living space with our thorough residential cleaning services. Enjoy a fresh, clean
+                    home without lifting a finger.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Dusting & vacuuming</li>
+                    <li><i class="fas fa-check"></i> Kitchen & bathroom cleaning</li>
+                    <li><i class="fas fa-check"></i> Floor mopping & polishing</li>
+                    <li><i class="fas fa-check"></i> Flexible scheduling options</li>
+                    <li><i class="fas fa-check"></i> Eco-friendly products</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-broom"></i></div>
+                <h3>Deep Cleaning</h3>
+                <p>Intensive cleaning that reaches every corner and crevice. Perfect for seasonal cleaning or special
+                    occasions that require extra attention.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Behind & under furniture</li>
+                    <li><i class="fas fa-check"></i> Baseboards & crown molding</li>
+                    <li><i class="fas fa-check"></i> Appliance deep cleaning</li>
+                    <li><i class="fas fa-check"></i> Window & blind cleaning</li>
+                    <li><i class="fas fa-check"></i> Carpet & upholstery care</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-box-open"></i></div>
+                <h3>Move-In/Out Cleaning</h3>
+                <p>Make your transition smooth with our comprehensive move-in and move-out cleaning services. Leave your
+                    old place spotless or move into a pristine new home.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Complete property cleaning</li>
+                    <li><i class="fas fa-check"></i> Cabinet & drawer sanitization</li>
+                    <li><i class="fas fa-check"></i> Wall washing & spot removal</li>
+                    <li><i class="fas fa-check"></i> Closet organization cleaning</li>
+                    <li><i class="fas fa-check"></i> Same-day service available</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-leaf"></i></div>
+                <h3>Green Cleaning</h3>
+                <p>Environmentally conscious cleaning solutions that are safe for your family, pets, and the planet.
+                    Effective cleaning without harsh chemicals.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> Non-toxic products</li>
+                    <li><i class="fas fa-check"></i> Biodegradable cleaners</li>
+                    <li><i class="fas fa-check"></i> Allergen-free solutions</li>
+                    <li><i class="fas fa-check"></i> Safe for children & pets</li>
+                    <li><i class="fas fa-check"></i> Sustainable practices</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-choose" id="why-choose">
+        <div class="section-title">
+            <h2>Why Choose <span class="gradient-text">Oli Cleaning</span></h2>
+            <p>We're committed to delivering exceptional cleaning services that make a difference in your space</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fas fa-award"></i></div>
+                <h4>Quality Guaranteed</h4>
+                <p>We stand behind our work with a 100% satisfaction guarantee. If you're not happy, we'll make it
+                    right.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fas fa-user-shield"></i></div>
+                <h4>Trained Professionals</h4>
+                <p>Our team consists of experienced, background-checked cleaning experts who are passionate about their
+                    work.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fas fa-file-contract"></i></div>
+                <h4>Fully Insured</h4>
+                <p>We carry comprehensive insurance coverage for your peace of mind and protection.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fas fa-recycle"></i></div>
+                <h4>Eco-Friendly</h4>
+                <p>We use environmentally safe products that are effective yet gentle on your home and the planet.</p>
+            </div>
+            
+        </div>
+    </section>
+
+    <section class="process" id="process">
+        <div class="section-title">
+            <h2>Our Simple <span class="gradient-text">4-Step Process</span></h2>
+            <p>Getting professional cleaning services has never been easier</p>
+        </div>
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h4>Get a Quote</h4>
+                <p>Contact us online or by phone for a free, no-obligation quote tailored to your specific needs.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h4>Schedule Service</h4>
+                <p>Choose a convenient time that works for you. We offer flexible scheduling options to fit your
+                    lifestyle.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h4>We Clean</h4>
+                <p>Our professional team arrives on time and gets to work, delivering exceptional results with attention
+                    to detail.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h4>Enjoy Your Space</h4>
+                <p>Relax and enjoy your sparkling clean space. We guarantee you'll love the results or we'll make it
+                    right.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+        <div class="section-title">
+            <h2>What Our <span class="gradient-text">Clients Say</span></h2>
+            <p>Don't just take our word for it - hear from our satisfied customers</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "Oli Cleaning has been maintaining our office for over two years now. Their attention to detail is
+                    outstanding, and our workspace has never looked better. Highly recommend their services!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JM</div>
+                    <div class="author-info">
+                        <h5>Jennifer Martinez</h5>
+                        <p>Office Manager, Tech Solutions Inc.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "As a medical practice, cleanliness is paramount. Oli Cleaning's team understands our strict
+                    requirements and consistently delivers exceptional service. Professional and reliable!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">DS</div>
+                    <div class="author-info">
+                        <h5>Dr. Sarah Johnson</h5>
+                        <p>Family Practice Physician</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "The deep cleaning service exceeded all my expectations! Every corner of my home sparkles. The team
+                    was punctual, courteous, and incredibly thorough. Worth every penny!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">RW</div>
+                    <div class="author-info">
+                        <h5>Robert Williams</h5>
+                        <p>Homeowner</p>
+                    </div>
+                </div>
+            </div>
+        
+    
+        
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="section-title">
+            <h2>Get Your <span class="gradient-text">Free Quote</span></h2>
+            <p>Ready to experience the Oli Cleaning difference? Contact us today for a customized quote</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                    <div class="info-text">
+                        <h4>Call Us</h4>
+                        <p>(555) 123-4567</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="info-text">
+                        <h4>Email Us</h4>
+                        <p>info@olicleaning.com</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="info-text">
+                        <h4>Visit Us</h4>
+                        <p>123 Clean Street, Suite 100<br>Your City, ST 12345</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-clock"></i></div>
+                    <div class="info-text">
+                        <h4>Business Hours</h4>
+                        <p>Monday - Friday: 8AM - 6PM<br>Saturday: 9AM - 4PM<br>Sunday: Closed</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="(555) 123-4567">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service Type</label>
+                        <select id="service" name="service" required>
+                            <option value="">Select a service</option>
+                            <option value="office">Office Cleaning</option>
+                            <option value="medical">Medical Facility Cleaning</option>
+                            <option value="standard">Standard Home Cleaning</option>
+                            <option value="deep">Deep Cleaning</option>
+                            <option value="move">Move-In/Out Cleaning</option>
+                            <option value="green">Green Cleaning</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required
+                            placeholder="Tell us about your cleaning needs..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Get Free Quote</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <h3>Oli Cleaning Services</h3>
+                <p>
+                    Your trusted partner for professional cleaning solutions. We bring excellence, reliability,
+                    and attention to detail to every job, ensuring your space is spotless and inviting.
+                </p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#why-choose">Why Choose Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#services">Office Cleaning</a></li>
+                    <li><a href="#services">Medical Facility</a></li>
+                    <li><a href="#services">Home Cleaning</a></li>
+                    <li><a href="#services">Deep Cleaning</a></li>
+                    <li><a href="#services">Move-In/Out</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Cleaning Tips</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Oli Cleaning Services. All rights reserved. | Designed with ❤️</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const header = document.getElementById('header');
+            const dotsPattern = document.getElementById('dotsPattern');
+            const contactForm = document.getElementById('contactForm');
+
+            window.addEventListener('scroll', function () {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            for (let i = 0; i < 50; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                dot.style.left = Math.random() * 100 + '%';
+                dot.style.top = Math.random() * 100 + '%';
+                dot.style.animationDelay = Math.random() * 8 + 's';
+                dotsPattern.appendChild(dot);
+            }
+
+            const navLinks = document.querySelectorAll('.nav-links a, .hero-buttons a, .cta-button');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href.startsWith('#')) {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) {
+                            const offsetTop = target.offsetTop - 100;
+                            window.scrollTo({
+                                top: offsetTop,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+
+            contactForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const formData = new FormData(contactForm);
+                const data = {};
+                formData.forEach((value, key) => {
+                    data[key] = value;
+                });
+
+                alert('Thank you for your interest! We will contact you shortly with your free quote.');
+                contactForm.reset();
+            });
+
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const observer = new IntersectionObserver(function (entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            const animateElements = document.querySelectorAll('.service-card, .feature-box, .process-step, .testimonial-card, .about-image, .about-content');
+            animateElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.6s ease-out';
+                observer.observe(el);
+            });
+
+            const statNumbers = document.querySelectorAll('.stat-number');
+            const statObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = entry.target;
+                        const finalValue = target.textContent;
+                        const isPercentage = finalValue.includes('%');
+                        const numValue = parseInt(finalValue);
+
+                        let current = 0;
+                        const increment = numValue / 50;
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= numValue) {
+                                target.textContent = finalValue;
+                                clearInterval(timer);
+                            } else {
+                                target.textContent = Math.floor(current) + (isPercentage ? '%' : '+');
+                            }
+                        }, 30);
+
+                        statObserver.unobserve(target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            statNumbers.forEach(stat => statObserver.observe(stat));
+        });
+    </script>
+</body>
+
+</html>
